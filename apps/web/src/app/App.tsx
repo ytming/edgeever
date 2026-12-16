@@ -12,7 +12,6 @@ import {
   cacheDesktopSession,
   clearCachedDesktopSession,
   getConfiguredDesktopApiBaseUrl,
-  getInitialDesktopWorkspaceSession,
   getWorkspaceSession,
   saveDesktopApiBaseUrl,
 } from "@/lib/api";
@@ -76,8 +75,6 @@ const AuthenticatedWorkspace = ({ siteManagement = false }: { siteManagement?: b
   const sessionQuery = useQuery({
     queryKey: ["auth", "session"],
     queryFn: getWorkspaceSession,
-    initialData: getInitialDesktopWorkspaceSession,
-    initialDataUpdatedAt: 0,
     enabled: !desktopBridge?.isAvailable || Boolean(configuredDesktopApiBaseUrl),
     retry: false,
   });

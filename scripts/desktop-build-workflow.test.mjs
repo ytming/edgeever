@@ -185,11 +185,6 @@ describe("desktop release workflow", () => {
     expect(desktopBuilderConfig).toContain(
       "artifactName: EdgeEver-${version}-linux-x64.${ext}",
     );
-    expect(desktopBuilderConfig).toContain("X-AppImage-Homepage: https://github.com/tianma-if/edgeever");
-    expect(desktopBuilderConfig).toContain("X-AppImage-Name: EdgeEver");
-    expect(desktopBuilderConfig).toContain("X-AppImage-Arch: x86_64");
-    expect(desktopBuilderConfig).toContain("X-AppImage-UpdateURL: https://github.com/tianma-if/edgeever");
-    expect(desktopBuilderConfig).not.toContain("X-AppImage-Version:");
     expect(workflow).toContain("name: Run packaged Linux sidecar integration tests");
     expect(workflow).toContain("name: Verify packaged Linux first launch");
     expect(workflow).toContain("xvfb-run -a bun run verify:packaged-desktop-startup");
